@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - playgrounds/*
+
+# esbuild (used by tsup and Vite) needs its install script to fetch its binary.
+onlyBuiltDependencies:
+  - esbuild
