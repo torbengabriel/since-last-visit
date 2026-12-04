@@ -1,8 +1,16 @@
 {
   "name": "@since-last-visit/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-agnostic tracking of what is new since a user's last visit.",
   "license": "MIT",
+  "author": "Torben Gabriel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torbengabriel/since-last-visit.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/torbengabriel/since-last-visit#readme",
+  "keywords": ["unread", "new", "last-visit", "seen", "badge", "notifications"],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -10,15 +18,17 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
     }
   },
   "files": ["dist"],
+  "publishConfig": { "access": "public" },
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm build"
   }
 }
